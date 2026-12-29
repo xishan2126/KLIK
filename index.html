@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>KLIK. — Mechanical Playground</title>
+  <meta name="description" content="Press the orange button and take a miniature mechanical world for a spin. A tactile 3D playground for gears, springs and switches.">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="playground">
+    <canvas id="shadows" aria-hidden="true"></canvas>
+    <canvas id="stage" aria-label="KLIK. Drag the machine to rotate it or use the arrow keys. Press Space to operate the orange button." tabindex="0"></canvas>
+    <header>
+      <div class="lockup">
+        <svg class="logo" role="img" aria-label="KLIK." viewBox="0 0 696 204" fill="currentColor" stroke="none">
+          <path id="k" d="M0 0H63V83L136 0H214L127 94L217 204H135L85 140L63 164V204H0Z"/>
+          <path d="M228 0H290V149H339V204H228ZM349 0H407V204H349Z"/>
+          <use href="#k" x="417"/>
+          <path fill="#ff590d" d="M645 153H696V204H645Z"/>
+        </svg>
+        <span>Mechanical Playground</span>
+      </div>
+      <nav aria-label="Settings">
+        <button id="sound" aria-pressed="true" aria-label="Sound" title="Toggle sound (M)">
+          <svg viewBox="0 0 24 24" class="wave"><path d="M2 10v4M7 6v12M12 2v20M17 7v10M22 10v4"/></svg>
+          <span>Sound on</span>
+        </button>
+        <button id="help" aria-label="How to play" title="How to play (?)">
+          <svg viewBox="0 0 24 24"><path d="M7.8 8a4.3 4.3 0 0 1 8.5.6c0 3.7-4.3 3.3-4.3 6.5"/><circle cx="12" cy="19.5" r="1.22" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button id="full" aria-label="Enter fullscreen" title="Fullscreen (F)">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg>
+        </button>
+      </nav>
+    </header>
+    <div class="marks" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+    <div id="hint" hidden>
+      <svg aria-hidden="true"><path/><circle r="8"/><circle r="3.2"/></svg>
+      <button id="start">Press to start</button>
+    </div>
+    <div id="hover" hidden></div>
+    <footer>
+      <div class="status"><i></i><span id="state" role="status">Standby</span></div>
+      <div class="toolbar" role="group" aria-label="Machine controls">
+        <button id="explode" aria-pressed="false" title="Exploded view (E)">
+          <svg viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          <span>Explode</span>
+        </button>
+        <button id="slow" aria-pressed="false" title="Slow motion (S)">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 1 0 20M8 2.84 6.62 3.6M3.6 6.62l-.76 1.4M2 11.2v1.6M2.84 16l.76 1.4M6.62 20.4l1.4.76"/><path d="m10 8 6 4-6 4Z" stroke-width="1.35" fill="currentColor"/></svg>
+          <span>Slow mo</span>
+        </button>
+        <button id="gravity" aria-pressed="false" title="Zero gravity (G)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5.4 11C-3.5 19 1 21.6 13.3 15S25.8 3 17.5 6.5" /></svg>
+          <span>Gravity</span>
+        </button>
+        <div class="divider"></div>
+        <button id="reset" aria-label="Reset machine" title="Reset machine (R)">
+          <svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6"/></svg>
+        </button>
+      </div>
+      <div class="guide">
+        <svg viewBox="0 0 24 24"><rect x="5" y="1.5" width="14" height="21" rx="7"/><path d="M12 6v4"/></svg>
+        <span>Drag to rotate</span>
+      </div>
+    </footer>
+    <div class="sr">
+      <button id="activate">Press orange button</button>
+      <button id="dial">Adjust speed dial</button>
+      <div id="actions" hidden>
+        <button id="gears">Reverse gears</button>
+        <button id="pistons">Launch pistons</button>
+        <button id="gyro">Spin gyroscope</button>
+        <button id="keys">Flip switches</button>
+      </div>
+    </div>
+  </main>
+  <dialog id="instructions" aria-labelledby="howto">
+    <button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    <span class="caption">KLIK.</span>
+    <h1 id="howto">How to play</h1>
+    <p>Turn the side dial to set the speed. Press the orange button to unfold the cube, then press it again for a burst of speed.</p>
+    <p>Drag to rotate, scroll or pinch to zoom. Try all four mechanisms to unlock a surprise. Reset to shuffle their positions.</p>
+    <div class="shortcuts">
+      <div>Power <kbd>Space</kbd></div><div>Side dial <kbd>D</kbd></div>
+      <div>Mechanisms <kbd>1 – 4</kbd></div><div>Rotate <kbd>← ↑ ↓ →</kbd></div>
+      <div>Explode <kbd>E</kbd></div><div>Slow motion <kbd>S</kbd></div>
+      <div>Zero gravity <kbd>G</kbd></div><div>Reset <kbd>R</kbd></div>
+      <div>Sound <kbd>M</kbd></div><div>Fullscreen <kbd>F</kbd></div>
+    </div>
+    <button id="done">Got it</button>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
